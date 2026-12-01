@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  # Servicio 1: Nuestra app backend (el motor TypeScript)
+  rouche-engine:
+    build: .
+    container_name: rouche_backend_container
+    depends_on:
+      - postgres-db
+
+  # Servicio 2: Base de datos PostgreSQL
+  postgres-db:
+    image: postgres:15-alpine
+    container_name: postgres_db
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: secretpassword
+      POSTGRES_DB: matriz_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+volumes:
+  db_data:
