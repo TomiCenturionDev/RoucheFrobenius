@@ -70,8 +70,3 @@ matrizIncompatible / matrizIncompatibleProlija: Verificación de inconsistencia 
 matrizVacia: Manejo seguro de estructuras vacías.
 
 
-
-
-
-
-└── .dockerignore         # Exclusión de artefactos locales (node_modules, logs, .git)
